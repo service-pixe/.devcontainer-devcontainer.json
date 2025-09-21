@@ -1,0 +1,31 @@
+ig:
+
+Vor „devcontainer“ steht ein Punkt.
+
+Das erzeugt einen Ordner .devcontainer und darin eine Datei devcontainer.json.
+
+2. Inhalt hineinkopieren
+
+Kopiere den ganzen JSON-Code (aus Punkt 3) und füge ihn in das Textfeld ein. Also genau das hier:
+
+{
+  "name": "Node.js & Expo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:18",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "postCreateCommand": "npm install -g expo-cli eas-cli",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}
